@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0f2027">
+<title>Luxury Digital Card</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+
+body{
+  min-height:100dvh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#0f2027;
+  overflow:hidden;
+  perspective:1200px;
+}
+
+/* Animated gradient */
+body::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:linear-gradient(45deg,#0f2027,#203a43,#2c5364,#1c1c1c);
+  background-size:400% 400%;
+  animation:gradientMove 12s ease infinite;
+  z-index:-2;
+}
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Particles */
+.particle{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:rgba(255,255,255,0.4);
+  border-radius:50%;
+  animation:floatUp linear infinite;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(100vh);opacity:0}
+  10%{opacity:1}
+  to{transform:translateY(-10vh);opacity:0}
+}
+
+/* Card */
+.card{
+  width:92%;
+  max-width:420px;
+  padding:40px 25px;
+  border-radius:30px;
+  backdrop-filter:blur(30px);
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.2);
+  box-shadow:0 25px 60px rgba(0,0,0,0.6);
+  text-align:center;
+  color:#fff;
+  transform-style:preserve-3d;
+  opacity:0;
+  animation:cardIn 1s ease forwards;
+  will-change:transform;
+}
+
+@keyframes cardIn{
+  to{opacity:1;transform:rotateX(0) rotateY(0)}
+}
+
+.profile-img{
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:center top;
+  margin:0 auto 15px auto;
+  display:block;
+  border:4px solid rgba(255,255,255,0.4);
+  box-shadow:0 15px 40px rgba(0,0,0,0.7);
+}
+
+h2{
+  font-size:22px;
+  margin-bottom:5px;
+  letter-spacing:1px;
+}
+
+.position{
+  font-size:14px;
+  color:#ddd;
+  margin-bottom:30px;
+}
+
+.link-button{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 20px;
+  margin-bottom:15px;
+  border-radius:50px;
+  text-decoration:none;
+  color:#fff;
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.25);
+  transition:.3s;
+}
+
+.link-button:hover{
+  background:rgba(255,255,255,0.3);
+  transform:scale(1.05);
+}
+
+.link-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+@media (max-width:480px){
+  body{
+    overflow-y:auto;
+    padding:20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+  <img src="jamilia (2).jpg" class="profile-img" alt="Profile" />
+  <h2>JAMILIA KERIMOVA</h2>
+  <div class="position">Founder / CEO of Ish Nokady</div>
+
+  <a href="https://www.instagram.com/jamilia_kerimova/" target="_blank" class="link-button">
+    <div class="link-left"><i class="fab fa-instagram"></i>Instagram</div><span>→</span>
+  </a>
+
+  <a href="https://www.linkedin.com/in/jamilia-kerimova-0779829a" target="_blank" class="link-button">
+    <div class="link-left"><i class="fab fa-linkedin"></i>LinkedIn</div><span>→</span>
+  </a>
+
+  <a href="https://www.ishnokady.com.tm/" target="_blank" class="link-button">
+    <div class="link-left"><i class="fas fa-globe"></i>Website</div><span>→</span>
+  </a>
+
+  <a href="projects.html" class="link-button">
+    <div class="link-left"><i class="fas fa-briefcase"></i>Projects</div><span>→</span>
+  </a>
+
+</div>
+
+<script>
+const card = document.getElementById('card');
+const isMobile = window.matchMedia("(max-width: 768px)").matches || 'ontouchstart' in window;
+
+/* Ultra smooth 3D */
+if(!isMobile){
+  let mouseX = 0, mouseY = 0;
+  let currentX = 0, currentY = 0;
+
+  document.addEventListener('mousemove',(e)=>{
+    mouseX = (window.innerWidth/2 - e.pageX)/20;
+    mouseY = (window.innerHeight/2 - e.pageY)/20;
+  });
+
+  function animate(){
+    currentX += (mouseX - currentX) * 0.08;
+    currentY += (mouseY - currentY) * 0.08;
+    card.style.transform = `rotateY(${currentX}deg) rotateX(${currentY}deg)`;
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+/* Smart particles */
+const particleCount = isMobile ? 12 : 25;
+for(let i=0;i<particleCount;i++){
+  const p=document.createElement('div');
+  p.className='particle';
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=6+Math.random()*6+'s';
+  document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0f2027">
+<title>Nokady Projects</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+
+/* 🔒 BODY БЕЗ СКРОЛЛА */
+body{
+  background:#0f2027;
+  overflow:hidden;          /* 👈 КЛЮЧ */
+  height:100dvh;
+  perspective:1200px;
+}
+
+/* Animated gradient */
+body::before{
+  content:"";
+  position:fixed;
+  top:0; left:0;
+  width:200%;
+  height:200%;
+  background:linear-gradient(45deg,#0f2027,#203a43,#2c5364,#1c1c1c);
+  background-size:400% 400%;
+  animation:gradientMove 12s ease infinite;
+  z-index:-2;
+}
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Particles — ВООБЩЕ НЕ УЧАСТВУЮТ В СКРОЛЛЕ */
+.particle{
+  position:fixed;
+  top:0;
+  width:6px;
+  height:6px;
+  background:rgba(255,255,255,0.4);
+  border-radius:50%;
+  animation:floatUp linear infinite;
+  pointer-events:none;
+  z-index:-1;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(110vh);opacity:0}
+  10%{opacity:1}
+  to{transform:translateY(-20vh);opacity:0}
+}
+
+/* 🔥 ЕДИНСТВЕННЫЙ СКРОЛЛ */
+.screens-container{
+  height:100dvh;            /* 👈 строго по экрану */
+  overflow-y:auto;          /* 👈 только тут */
+  -webkit-overflow-scrolling:touch;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:50px;
+  padding:50px 20px 30px;
+}
+
+/* Card */
+.card{
+  width:100%;
+  max-width:480px;
+  padding:35px 20px;
+  border-radius:30px;
+  backdrop-filter:blur(30px);
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.2);
+  box-shadow:0 25px 60px rgba(0,0,0,0.6);
+  color:#fff;
+  transform-style:preserve-3d;
+  opacity:0;
+  animation:cardIn 1s ease forwards;
+  will-change:transform;
+}
+
+@keyframes cardIn{
+  to{opacity:1;transform:rotateX(0) rotateY(0)}
+}
+
+h2{
+  text-align:center;
+  margin-bottom:25px;
+  letter-spacing:1px;
+}
+
+/* Project button */
+.project-btn{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:15px;
+  margin-bottom:18px;
+  border-radius:20px;
+  text-decoration:none;
+  color:#fff;
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.25);
+  backdrop-filter:blur(10px);
+  transition:.3s;
+}
+
+.project-btn:hover{
+  background:rgba(255,255,255,0.25);
+  transform:scale(1.03);
+}
+
+.project-logo{
+  width:60px;
+  height:60px;
+  border-radius:15px;
+  object-fit:cover;
+  background:rgba(255,255,255,0.2);
+  flex-shrink:0;
+}
+
+.project-text h3{
+  font-size:16px;
+  margin-bottom:4px;
+}
+
+.project-text p{
+  font-size:12px;
+  color:#ddd;
+  line-height:1.4;
+}
+</style>
+</head>
+
+<body>
+
+<div class="screens-container">
+
+  <!-- FIRST CARD -->
+  <div class="card">
+    <h2>Our Projects</h2>
+
+    <a href="https://www.instagram.com/ish_nokady_" target="_blank" class="project-btn">
+      <img src="IN.jpg" class="project-logo">
+      <div class="project-text">
+        <h3>Ish Nokady</h3>
+        <p>The first coworking space in Turkmenistan</p>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/it_education_academy" target="_blank" class="project-btn">
+      <img src="IT.jpg" class="project-logo">
+      <div class="project-text">
+        <h3>IT Nokady</h3>
+        <p>IT education in sought-after fields, 12+</p>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/art_nokady" target="_blank" class="project-btn">
+      <img src="ART.jpg" class="project-logo">
+      <div class="project-text">
+        <h3>Art Nokady</h3>
+        <p>The country’s first creative space combining art, education and entrepreneurship</p>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/education.nokady" target="_blank" class="project-btn">
+      <img src="EN.jpg" class="project-logo">
+      <div class="project-text">
+        <h3>Education Nokady</h3>
+        <p>Italian, Business English, Japanese and Chinese language programs</p>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/business_nokady" target="_blank" class="project-btn">
+      <img src="BN.jpg" class="project-logo">
+      <div class="project-text">
+        <h3>Business Nokady</h3>
+        <p>RaaS — Representation as a Service in Turkmenistan market</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- SECOND CARD -->
+  <div class="card">
+    <h2>International Business Academy</h2>
+
+    <a href="https://www.instagram.com/miniboss_ashgabat" target="_blank" class="project-btn">
+      <img src="MB.jpg" class="project-logo">
+      <div class="project-text">
+        <h3>Mini Boss</h3>
+        <p>International business education for children and teenagers</p>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/bigboss.ashgabat" target="_blank" class="project-btn">
+      <img src="BB.jpg" class="project-logo">
+      <div class="project-text">
+        <h3>Big Boss</h3>
+        <p>Global business education for youth and adults</p>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/royal_british_school.tm" target="_blank" class="project-btn">
+      <img src="RBS.jpg" class="project-logo">
+      <div class="project-text">
+        <h3>Royal British School</h3>
+        <p>English studies for all ages</p>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/leonardo_ashgabat" target="_blank" class="project-btn">
+      <img src="LEO.jpg" class="project-logo">
+      <div class="project-text">
+        <h3>Leonardo</h3>
+        <p>Global educational network of modern art schools.</p>
+      </div>
+    </a>
+  </div>
+
+</div>
+
+<script>
+/* Particles */
+const particleCount = 20;
+for(let i=0;i<particleCount;i++){
+  const p=document.createElement('div');
+  p.className='particle';
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=6+Math.random()*6+'s';
+  document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
